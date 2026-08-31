@@ -6,7 +6,7 @@ import projectEcomAdmin from '../assets/project_ecom_admin.png';
 import projectEcomUser from '../assets/project_ecom_user.png';
 import './Projects.css';
 
-const Github = ({ size = 20 }) => (
+const Github = ({ size = 18 }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
   </svg>
@@ -14,20 +14,23 @@ const Github = ({ size = 20 }) => (
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
+  const [activeCard, setActiveCard] = useState(null);
 
   const categories = ['All', 'Web Dev', 'UI/UX', 'Python/AI'];
 
   const projectsData = [
     {
+      id: 'banking',
       title: 'Banking System Management Admin Portal',
       category: 'Web Dev',
       tech: ['React', 'Node.js', 'Express', 'MongoDB'],
       desc: 'A secure and comprehensive banking administration system to manage customer accounts, transactions, and logs.',
       previewType: 'bank',
-      demo: '#',
-      code: '#'
+      demo: 'http://127.0.0.1:5000',
+      code: 'https://github.com/moumidey91-dev/BANKING-SYSTEM-WITH-GUI2'
     },
     {
+      id: 'hotel',
       title: 'Hotel Management Data Analysis Project',
       category: 'Python/AI',
       tech: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
@@ -37,6 +40,7 @@ export default function Projects() {
       code: '#'
     },
     {
+      id: 'ecom-admin',
       title: 'E-Commerce Admin Panel',
       category: 'Web Dev',
       tech: ['React', 'Tailwind CSS', 'Recharts'],
@@ -46,6 +50,7 @@ export default function Projects() {
       code: '#'
     },
     {
+      id: 'ecom-user',
       title: 'E-Commerce MarketHub',
       category: 'UI/UX',
       tech: ['React', 'Vite', 'Framer Motion'],
@@ -60,7 +65,6 @@ export default function Projects() {
     ? projectsData 
     : projectsData.filter(p => p.category === filter);
 
-  // Render the project screenshot image based on type
   const renderPreview = (type) => {
     switch (type) {
       case 'bank':
@@ -99,32 +103,54 @@ export default function Projects() {
       {/* Projects Grid */}
       <div className="projects-grid">
         {filteredProjects.map((project, i) => {
+          const isActive = activeCard === project.id;
           return (
-            <div key={i} className="project-card">
+            <div 
+              key={i} 
+              className={`project-card ${isActive ? 'active-touch' : ''}`}
+              onClick={() => setActiveCard(isActive ? null : project.id)}
+            >
               {/* Underlying Image Preview */}
               <div className="project-preview">
                 {renderPreview(project.previewType)}
+                <div className="card-top-tag">{project.category}</div>
               </div>
 
-              {/* Hover Overlay containing details */}
+              {/* Hover / Click Overlay containing details */}
               <div className="project-overlay">
                 <span className="project-category">{project.category}</span>
                 <h3 className="project-title">{project.title}</h3>
                 
-                {/* Tech Stack List - Middle dot separated */}
+                {/* Tech Stack List */}
                 <div className="project-tech">
                   {project.tech.join(' · ')}
                 </div>
                 
                 <p className="project-desc">{project.desc}</p>
                 
-                <div className="project-links">
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="project-btn primary">
-                    <ExternalLink size={14} />
+                <div className="project-links" onClick={(e) => e.stopPropagation()}>
+                  <a 
+                    href={project.demo} 
+                    target={project.demo !== '#' ? "_blank" : "_self"} 
+                    rel="noopener noreferrer" 
+                    className={`project-btn primary ${project.demo === '#' ? 'disabled' : ''}`}
+                    onClick={(e) => {
+                      if (project.demo === '#') e.preventDefault();
+                    }}
+                  >
+                    <ExternalLink size={15} />
                     Live Demo
                   </a>
-                  <a href={project.code} target="_blank" rel="noopener noreferrer" className="project-btn secondary">
-                    <Github size={14} />
+                  <a 
+                    href={project.code} 
+                    target={project.code !== '#' ? "_blank" : "_self"} 
+                    rel="noopener noreferrer" 
+                    className={`project-btn secondary ${project.code === '#' ? 'disabled' : ''}`}
+                    onClick={(e) => {
+                      if (project.code === '#') e.preventDefault();
+                    }}
+                  >
+                    <Github size={15} />
                     Code
                   </a>
                 </div>
@@ -136,3 +162,5 @@ export default function Projects() {
     </section>
   );
 }
+
+
