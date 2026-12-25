@@ -4,6 +4,7 @@ import projectBanking from '../assets/project_banking.png';
 import projectHotel from '../assets/project_hotel.jpg';
 import projectEcomAdmin from '../assets/project_ecom_admin.png';
 import projectEcomUser from '../assets/project_ecom_user.png';
+import projectInterviewAI from '../assets/project_interview_ai.jpg';
 import './Projects.css';
 
 const Github = ({ size = 18 }) => (
@@ -14,7 +15,6 @@ const Github = ({ size = 18 }) => (
 
 export default function Projects() {
   const [filter, setFilter] = useState('All');
-  const [activeCard, setActiveCard] = useState(null);
 
   const categories = ['All', 'Web Dev', 'UI/UX', 'Python/AI'];
 
@@ -36,7 +36,7 @@ export default function Projects() {
       tech: ['Python', 'Pandas', 'Matplotlib', 'Seaborn'],
       desc: 'Advanced hotel booking cancellations and guest analytics dashboard designed to optimize booking rates and revenue streams.',
       previewType: 'hotel',
-      demo: '#',
+      demo: 'https://docs.google.com/spreadsheets/d/18GVbCGqmpESkHDtyQcaTufcGgFKzQ1zc/edit?gid=880835970#gid=880835970',
       code: '#'
     },
     {
@@ -47,7 +47,7 @@ export default function Projects() {
       desc: 'Interactive business management panel featuring real-time sales metrics, product inventory details, and client activity logs.',
       previewType: 'ecom-admin',
       demo: '#',
-      code: '#'
+      code: 'https://github.com/Sumit-7001/eShop_Project2'
     },
     {
       id: 'ecom-user',
@@ -57,7 +57,17 @@ export default function Projects() {
       desc: 'Modern customer storefront experience for MarketHub featuring curated product pages, smooth transitions, and cart functionality.',
       previewType: 'ecom-user',
       demo: '#',
-      code: '#'
+      code: 'https://github.com/Sumit-7001/eShop_Project2'
+    },
+    {
+      id: 'interview-ai',
+      title: 'InterviewAI — Mock Interview Platform',
+      category: 'Python/AI',
+      tech: ['AI Mock Interviews', 'Resume Analysis', 'Analytics'],
+      desc: 'An AI-powered interview preparation dashboard with technical, behavioral, HR, and resume-based practice tracks, company-specific prep, weekly goals, and performance analytics.',
+      previewType: 'interview-ai',
+      demo: 'http://localhost:5174/',
+      code: 'https://github.com/Sumit-7001/interview-ai-'
     }
   ];
 
@@ -75,6 +85,8 @@ export default function Projects() {
         return <img src={projectEcomAdmin} alt="Ecommerce Admin Panel" className="project-preview-img" />;
       case 'ecom-user':
         return <img src={projectEcomUser} alt="Ecommerce MarketHub User Storefront" className="project-preview-img" />;
+      case 'interview-ai':
+        return <img src={projectInterviewAI} alt="InterviewAI Dashboard" className="project-preview-img" />;
       default:
         return null;
     }
@@ -102,62 +114,56 @@ export default function Projects() {
 
       {/* Projects Grid */}
       <div className="projects-grid">
-        {filteredProjects.map((project, i) => {
-          const isActive = activeCard === project.id;
-          return (
-            <div 
-              key={i} 
-              className={`project-card ${isActive ? 'active-touch' : ''}`}
-              onClick={() => setActiveCard(isActive ? null : project.id)}
-            >
-              {/* Underlying Image Preview */}
-              <div className="project-preview">
-                {renderPreview(project.previewType)}
-                <div className="card-top-tag">{project.category}</div>
+        {filteredProjects.map((project) => (
+          <div key={project.id} className="project-card">
+            {/* Image Preview */}
+            <div className={`project-preview preview-${project.previewType}`}>
+              {renderPreview(project.previewType)}
+            </div>
+
+            {/* Project Details & Links below Image */}
+            <div className="project-content">
+              <span className="project-category">{project.category}</span>
+              <h3 className="project-title">{project.title}</h3>
+
+              {/* Tech Stack Tags */}
+              <div className="project-tech">
+                {project.tech.map((item) => (
+                  <span key={item} className="tech-tag">{item}</span>
+                ))}
               </div>
 
-              {/* Hover / Click Overlay containing details */}
-              <div className="project-overlay">
-                <span className="project-category">{project.category}</span>
-                <h3 className="project-title">{project.title}</h3>
-                
-                {/* Tech Stack List */}
-                <div className="project-tech">
-                  {project.tech.join(' · ')}
-                </div>
-                
-                <p className="project-desc">{project.desc}</p>
-                
-                <div className="project-links" onClick={(e) => e.stopPropagation()}>
-                  <a 
-                    href={project.demo} 
-                    target={project.demo !== '#' ? "_blank" : "_self"} 
-                    rel="noopener noreferrer" 
-                    className={`project-btn primary ${project.demo === '#' ? 'disabled' : ''}`}
-                    onClick={(e) => {
-                      if (project.demo === '#') e.preventDefault();
-                    }}
-                  >
-                    <ExternalLink size={15} />
-                    Live Demo
-                  </a>
-                  <a 
-                    href={project.code} 
-                    target={project.code !== '#' ? "_blank" : "_self"} 
-                    rel="noopener noreferrer" 
-                    className={`project-btn secondary ${project.code === '#' ? 'disabled' : ''}`}
-                    onClick={(e) => {
-                      if (project.code === '#') e.preventDefault();
-                    }}
-                  >
-                    <Github size={15} />
-                    Code
-                  </a>
-                </div>
+              <p className="project-desc">{project.desc}</p>
+
+              <div className="project-links">
+                <a
+                  href={project.demo}
+                  target={project.demo !== '#' ? "_blank" : "_self"}
+                  rel="noopener noreferrer"
+                  className={`project-btn primary ${project.demo === '#' ? 'disabled' : ''}`}
+                  onClick={(e) => {
+                    if (project.demo === '#') e.preventDefault();
+                  }}
+                >
+                  <ExternalLink size={15} />
+                  Live Demo
+                </a>
+                <a
+                  href={project.code}
+                  target={project.code !== '#' ? "_blank" : "_self"}
+                  rel="noopener noreferrer"
+                  className={`project-btn secondary ${project.code === '#' ? 'disabled' : ''}`}
+                  onClick={(e) => {
+                    if (project.code === '#') e.preventDefault();
+                  }}
+                >
+                  <Github size={15} />
+                  Code
+                </a>
               </div>
             </div>
-          );
-        })}
+          </div>
+        ))}
       </div>
     </section>
   );

@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap');
 
 :root {
-  /* Dark Theme Colors (Default) */
-  --bg-primary: #03050c;
-  --bg-secondary: #0a0d1a;
-  --bg-card: rgba(14, 18, 36, 0.6);
-  --bg-navbar: rgba(3, 5, 12, 0.85);
+  /* Soft Twilight Theme Colors (Default) */
+  --bg-primary: #1a1638;
+  --bg-secondary: #231d47;
+  --bg-card: rgba(40, 32, 82, 0.58);
+  --bg-navbar: rgba(30, 24, 62, 0.82);
   
   --text-primary: #f8fafc;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
   
   --primary: #ff7a00;
   --primary-rgb: 255, 122, 0;

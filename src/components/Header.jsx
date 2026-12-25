@@ -44,7 +44,10 @@ export default function Header({ theme, toggleTheme }) {
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="header-container">
         <a href="#home" className="logo">
-          Moumi<span className="dot">.</span>
+          <span className="logo-mark" aria-hidden="true">M</span>
+          <span className="logo-text">
+            Moumi<span className="dot">.</span>
+          </span>
         </a>
 
         {/* Desktop Navigation */}
